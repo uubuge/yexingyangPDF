@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>叶兴阳双语音标有声读物 PDF 下载站</title>
+<style>
+:root {
+    --primary: #6366f1; --primary-dark: #4f46e5; --primary-light: #eef2ff;
+    --accent: #f59e0b; --accent-light: #fffbeb;
+    --bg: #f1f5f9; --card-bg: #ffffff;
+    --text: #1e293b; --text-secondary: #64748b; --text-muted: #94a3b8;
+    --border: #e2e8f0; --hover: #f8fafc;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.06);
+    --shadow-lg: 0 4px 16px rgba(0,0,0,0.08),0 2px 4px rgba(0,0,0,0.04);
+    --radius: 12px; --selected: #dbeafe;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif;
+    background:var(--bg);color:var(--text);min-height:100vh;line-height:1.7;font-size:15px;
+    background-image:radial-gradient(ellipse at 50% 0%,#eef2ff 0%,transparent 60%);
+    background-attachment:fixed;
+}
+/* 导航栏 */
+.navbar{
+    background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);padding:0 1.5rem;
+    display:flex;align-items:center;height:64px;
+    position:sticky;top:0;z-index:100;gap:1rem;
+}
+.navbar .logo{
+    font-size:1.15rem;font-weight:700;color:var(--primary-dark);
+    white-space:nowrap;letter-spacing:-0.3px;
+    display:flex;align-items:center;gap:0.45rem;
+}
+.navbar .logo-icon{
+    width:36px;height:36px;border-radius:8px;
+    background:linear-gradient(135deg,var(--primary),#8b5cf6);
+    display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+    color:white;flex-shrink:0;
+}
+.tabs{
+    display:flex;gap:0.3rem;overflow-x:auto;flex:1;
+    -ms-overflow-style:none;scrollbar-width:none;padding:0.3rem 0;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{
+    padding:0.45rem 0.95rem;border-radius:20px;border:none;
+    background:transparent;cursor:pointer;font-size:0.88rem;
+    white-space:nowrap;color:var(--text-secondary);transition:all 0.2s;
+    font-family:inherit;font-weight:500;
+}
+.tab-btn:hover{background:var(--hover);color:var(--text)}
+.tab-btn.active{
+    background:var(--primary);color:white;font-weight:600;
+    box-shadow:0 2px 8px rgba(99,102,241,0.3);
+}
+/* Hero */
+.hero{
+    background:linear-gradient(135deg,#312e81 0%,#4f46e5 30%,#6366f1 60%,#8b5cf6 100%);
+    color:white;padding:2.5rem 1.5rem 2rem;text-align:center;position:relative;overflow:hidden;
+}
+.hero::before{
+    content:'';position:absolute;inset:0;
+    background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events:none;
+}
+.hero h1{
+    font-size:2.2rem;font-weight:800;margin-bottom:0.5rem;letter-spacing:-0.5px;position:relative;
+    background:linear-gradient(to right,#ffffff,#e0e7ff);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero .subtitle{opacity:0.85;font-size:1rem;position:relative;font-weight:400}
+.hero .stats-row{display:flex;justify-content:center;gap:2.5rem;margin-top:1.25rem;position:relative;flex-wrap:wrap}
+.hero .stat-item{text-align:center}
+.hero .stat-num{font-size:1.8rem;font-weight:800;line-height:1.1}
+.hero .stat-label{font-size:0.8rem;opacity:0.7;margin-top:0.15rem;text-transform:uppercase;letter-spacing:1px}
+.hero .contact-bar{
+    margin-top:1.25rem;position:relative;display:inline-block;
+    background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);
+    padding:0.55rem 1.4rem;border-radius:24px;
+    font-size:0.9rem;border:1px solid rgba(255,255,255,0.2);
+    animation:pulse 2.5s ease-in-out infinite;
+}
+.hero .contact-bar strong{color:var(--accent);font-size:1.05rem;letter-spacing:0.5px}
+@keyframes pulse{0%,100%{opacity:0.85}50%{opacity:1}}
+/* 内容区 */
+.container{max-width:1300px;margin:0 auto;padding:1.25rem 1.25rem 2rem}
+.source-card{
+    background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:1.1rem 1.25rem;margin-bottom:0.85rem;
+    display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:0.75rem;border:1px solid var(--border);
+}
+.source-card .source-info{display:flex;align-items:center;gap:0.65rem}
+.source-card .source-icon{
+    width:40px;height:40px;border-radius:10px;
+    background:var(--primary-light);display:flex;align-items:center;justify-content:center;
+    font-size:1.2rem;flex-shrink:0;
+}
+.source-card h2{font-size:1.15rem;font-weight:700}
+.source-card .badge{
+    font-size:0.8rem;padding:0.25rem 0.7rem;border-radius:12px;
+    background:var(--accent-light);color:#92400e;font-weight:600;
+}
+.source-card .tags{display:flex;gap:0.4rem;flex-wrap:wrap}
+.source-card .tag{
+    font-size:0.78rem;padding:0.18rem 0.6rem;border-radius:10px;
+    background:var(--primary-light);color:var(--primary-dark);font-weight:500;
+}
+/* 工具栏 */
+.toolbar{display:flex;gap:0.5rem;margin-bottom:0.75rem;flex-wrap:wrap;align-items:center}
+.search-wrap{flex:1;min-width:220px;position:relative}
+.search-wrap .search-icon{position:absolute;left:0.75rem;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:1rem;pointer-events:none}
+.search-wrap input{
+    width:100%;padding:0.6rem 0.9rem 0.6rem 2.5rem;
+    border:1.5px solid var(--border);border-radius:24px;font-size:0.92rem;
+    outline:none;background:white;transition:all 0.2s;font-family:inherit;
+}
+.search-wrap input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(99,102,241,0.1)}
+.toolbar .info{font-size:0.85rem;color:var(--text-secondary);white-space:nowrap}
+.btn{
+    padding:0.55rem 1.1rem;border-radius:24px;border:1.5px solid var(--border);
+    background:white;cursor:pointer;font-size:0.88rem;transition:all 0.2s;
+    white-space:nowrap;font-family:inherit;font-weight:500;
+    display:inline-flex;align-items:center;gap:0.3rem;
+}
+.btn:hover{background:var(--hover);transform:translateY(-1px);box-shadow:0 1px 2px rgba(0,0,0,0.05)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:var(--primary);color:white;border-color:var(--primary);box-shadow:0 2px 6px rgba(99,102,241,0.25)}
+.btn-primary:hover{background:var(--primary-dark);box-shadow:0 3px 10px rgba(99,102,241,0.35)}
+.btn-accent{background:var(--accent);color:white;border-color:var(--accent);box-shadow:0 2px 6px rgba(245,158,11,0.25)}
+.btn-accent:hover{background:#d97706}
+.btn-outline-danger{color:#ef4444;border-color:#fecaca}
+.btn-outline-danger:hover{background:#fef2f2;border-color:#fca5a5}
+/* 表格 */
+.file-card{background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--border)}
+.file-table{width:100%;border-collapse:collapse;font-size:0.92rem}
+.file-table th{
+    background:#f8fafc;padding:0.65rem 0.9rem;text-align:left;font-weight:600;
+    color:var(--text-secondary);border-bottom:2px solid var(--border);
+    font-size:0.8rem;text-transform:uppercase;letter-spacing:0.5px;
+}
+.file-table td{padding:0.55rem 0.9rem;border-bottom:1px solid #f1f5f9}
+.file-table tbody tr{transition:all 0.15s}
+.file-table tbody tr:hover{background:#f8fafc}
+.file-table tbody tr.selected{background:var(--selected)}
+.file-table .cb-col{width:44px;text-align:center}
+.file-table .cb-col input{cursor:pointer;width:18px;height:18px;accent-color:var(--primary)}
+.file-table .idx-col{width:55px;text-align:center;color:var(--text-muted);font-size:0.82rem}
+.file-table .file-link{color:var(--primary-dark);text-decoration:none;font-weight:500;transition:color 0.15s;word-break:break-all}
+.file-table .file-link:hover{color:var(--primary);text-decoration:underline}
+.file-table .file-link:visited{color:#7c3aed}
+/* 分页 */
+.pagination{
+    display:flex;align-items:center;justify-content:center;gap:0.3rem;
+    padding:0.75rem;flex-wrap:wrap;border-top:1px solid var(--border);
+}
+.pagination button{
+    min-width:38px;height:38px;padding:0 0.55rem;border:1px solid var(--border);
+    border-radius:8px;background:white;cursor:pointer;font-size:0.85rem;
+    transition:all 0.15s;font-family:inherit;font-weight:500;
+    display:inline-flex;align-items:center;justify-content:center;
+}
+.pagination button:hover:not(:disabled):not(.active){background:var(--primary-light);color:var(--primary);border-color:var(--primary)}
+.pagination button:disabled{opacity:0.25;cursor:not-allowed}
+.pagination button.active{background:var(--primary);color:white;border-color:var(--primary);box-shadow:0 2px 6px rgba(99,102,241,0.3)}
+.pagination .pg-info{font-size:0.82rem;color:var(--text-muted);padding:0 0.4rem}
+.pagination .pg-ellipsis{color:var(--text-muted);padding:0 0.1rem;user-select:none}
+/* 加载 */
+.loading-wrap{text-align:center;padding:4rem 2rem;color:var(--text-secondary)}
+.spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin 0.7s linear infinite;margin:0 auto 1rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty-state{text-align:center;padding:3rem 2rem;color:var(--text-muted)}
+.empty-state .empty-icon{font-size:2.5rem;margin-bottom:0.5rem;display:block}
+/* 页脚 */
+.footer{text-align:center;padding:1.75rem;color:var(--text-muted);font-size:0.85rem;border-top:1px solid var(--border);margin-top:2rem}
+.footer a{color:var(--primary);text-decoration:none;font-weight:500}
+.footer a:hover{text-decoration:underline}
+.footer .brand{font-weight:700;color:var(--text-secondary)}
+/* 响应式 */
+@media(max-width:768px){
+    .navbar{padding:0 0.75rem;height:52px}
+    .navbar .logo{font-size:0.9rem}
+    .navbar .logo-icon{width:26px;height:26px;border-radius:6px;font-size:0.9rem}
+    .hero{padding:1.5rem 1rem}
+    .hero h1{font-size:1.3rem}
+    .hero .stats-row{gap:1rem}
+    .hero .stat-num{font-size:1.2rem}
+    .toolbar{flex-direction:column}
+    .search-wrap{width:100%}
+    .container{padding:0.75rem}
+    .tab-btn{padding:0.35rem 0.6rem;font-size:0.73rem}
+    .file-table{font-size:0.76rem}
+    .file-table td,.file-table th{padding:0.4rem 0.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- 导航栏 -->
+<nav class="navbar">
+    <span class="logo">
+        <span class="logo-icon">📖</span>
+        <span>叶兴阳有声读物</span>
+    </span>
+    <div class="tabs" id="tabsContainer"></div>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+    <h1>叶兴阳双语音标有声读物 PDF 下载站</h1>
+    <p class="subtitle">美式排版 · 英式排版 — 长篇名著 · 短篇精选 · 杂书经典 · 古典中文</p>
+    <div class="stats-row">
+        <div class="stat-item"><div class="stat-num" id="statSources">-</div><div class="stat-label">分类</div></div>
+        <div class="stat-item"><div class="stat-num" id="statTotal">-</div><div class="stat-label">PDF 文件</div></div>
+        <div class="stat-item"><div class="stat-num" id="statCurrent">-</div><div class="stat-label">当前分类</div></div>
+    </div>
+    <div class="contact-bar">📬 如需定制书籍，请联系 QQ：<strong>704100972</strong></div>
+</div>
+
+<div class="container">
+    <!-- 分类信息 -->
+    <div class="source-card" id="sourceBar">
+        <div class="source-info">
+            <div class="source-icon" id="sourceIcon">📚</div>
+            <div>
+                <h2 id="sourceTitle">加载中...</h2>
+                <div class="tags" id="sourceTags"></div>
+            </div>
+        </div>
+        <span class="badge" id="sourceCount"></span>
+    </div>
+
+    <!-- 工具栏 -->
+    <div class="toolbar">
+        <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="输入文件名关键词搜索..." oninput="doSearch()">
+        </div>
+        <button class="btn btn-accent" onclick="downloadSelected()">⬇ 下载选中</button>
+        <button class="btn" onclick="selectPage()">☑ 全选当前页</button>
+        <button class="btn btn-outline-danger" onclick="clearAll()">✕ 清空选择</button>
+        <span class="info" id="resultInfo"></span>
+    </div>
+
+    <!-- 文件表格 -->
+    <div class="file-card" id="fileContainer">
+        <div class="loading-wrap"><div class="spinner"></div><p>正在加载索引...</p></div>
+    </div>
+</div>
+
+<!-- 页脚 -->
+<div class="footer">
+    <p class="brand">叶兴阳双语音标有声读物 PDF 下载站</p>
+    <p>数据来源于 <a href="https://huggingface.co/quejing" target="_blank" rel="noopener">HuggingFace / quejing</a> · 本站仅提供索引链接，版权归原作者所有</p>
+    <p style="margin-top:0.5rem">📬 定制书籍请联系 QQ：<strong style="color:var(--primary-dark)">704100972</strong></p>
+</div>
+
+<script>
+// ==================== 全局状态 ====================
+const DATA_DIR = 'data/';
+const PAGE_SIZE = 100;
+let indexData = null;        // 索引数据
+let currentIdx = 0;          // 当前数据源索引
+let currentPage = 1;
+let selectedUrls = new Set();
+let loadedChunks = {};       // { sourceId: { chunkIdx: [ [fn, url], ... ] } }
+let chunkInFlight = {};      // 防止重复请求
+
+const SOURCE_ICONS = {
+    '长篇·美式': '📘', '长篇·英式': '📗',
+    '短篇·美式': '📙', '短篇·英式': '📕',
+    '杂书名著·美式': '📓', '杂书名著·英式': '📔',
+    '古典中文·美式': '🏮', '古典中文·英式': '🏮',
+};
+
+// ==================== 初始化 ====================
+document.addEventListener('DOMContentLoaded', async () => {
+    try {
+        const resp = await fetch(DATA_DIR + 'index.json');
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        indexData = await resp.json();
+    } catch (err) {
+        document.getElementById('fileContainer').innerHTML =
+            `<div class="empty-state"><span class="empty-icon">⚠️</span>索引加载失败: ${err.message}<br><small>请先运行 python generate_data.py 生成数据</small></div>`;
+        return;
+    }
+
+    // 更新 Hero 统计
+    const totalPdfs = indexData.sources.reduce((s, d) => s + d.total, 0);
+    document.getElementById('statSources').textContent = indexData.sources.length;
+    document.getElementById('statTotal').textContent = totalPdfs.toLocaleString();
+    if (indexData.sources.length > 0) {
+        document.getElementById('statCurrent').textContent = indexData.sources[0].total.toLocaleString();
+    }
+
+    // 渲染 Tab
+    const tabsEl = document.getElementById('tabsContainer');
+    tabsEl.innerHTML = indexData.sources.map((src, i) =>
+        `<button class="tab-btn${i === 0 ? ' active' : ''}" onclick="switchSource(${i})">${escHtml(src.name)}</button>`
+    ).join('');
+
+    // URL hash 恢复
+    const hash = window.location.hash.slice(1);
+    if (hash) {
+        const idx = indexData.sources.findIndex(d => d.name === hash);
+        if (idx >= 0) currentIdx = idx;
+    }
+
+    window.addEventListener('hashchange', () => {
+        const h = window.location.hash.slice(1);
+        const idx = indexData.sources.findIndex(d => d.name === h);
+        if (idx >= 0 && idx !== currentIdx) { currentIdx = idx; applyTab(); }
+    });
+
+    applyTab();
+});
+
+function applyTab() {
+    document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === currentIdx));
+    currentPage = 1;
+    document.getElementById('searchInput').value = '';
+    selectedUrls.clear();
+    renderCurrent();
+}
+
+function switchSource(idx) {
+    if (idx === currentIdx) return;
+    currentIdx = idx;
+    currentPage = 1;
+    document.getElementById('searchInput').value = '';
+    window.location.hash = indexData.sources[idx].name;
+    applyTab();
+}
+
+// ==================== 获取数据源的全部文件（按需加载） ====================
+function getSourceId() { return indexData.sources[currentIdx].id; }
+
+async function getFullFileList() {
+    const src = indexData.sources[currentIdx];
+    const sid = src.id;
+    if (!loadedChunks[sid]) loadedChunks[sid] = {};
+
+    // 检查哪些 chunk 还没加载
+    const missingChunks = [];
+    for (let ci = 0; ci < src.chunks.length; ci++) {
+        if (!loadedChunks[sid][ci]) {
+            missingChunks.push(ci);
+        }
+    }
+
+    // 并行加载缺失的 chunk
+    if (missingChunks.length > 0) {
+        const promises = missingChunks.map(async ci => {
+            if (chunkInFlight[sid + '_' + ci]) return;  // 已经在加载中
+            chunkInFlight[sid + '_' + ci] = true;
+            try {
+                const cf = src.chunks[ci];
+                const resp = await fetch(DATA_DIR + cf.f);
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                loadedChunks[sid][ci] = await resp.json();
+            } catch (err) {
+                console.error(`加载分片 ${cf.f} 失败:`, err);
+                loadedChunks[sid][ci] = [];
+            } finally {
+                delete chunkInFlight[sid + '_' + ci];
+            }
+        });
+        await Promise.all(promises);
+    }
+
+    // 拼接所有已加载的 chunk
+    const allFiles = [];
+    for (let ci = 0; ci < src.chunks.length; ci++) {
+        if (loadedChunks[sid][ci]) {
+            allFiles.push(...loadedChunks[sid][ci]);
+        }
+    }
+    return allFiles;
+}
+
+// ==================== 搜索 ====================
+let searchTimer;
+function doSearch() {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => { currentPage = 1; renderCurrent(); }, 300);
+}
+
+// ==================== 渲染当前数据源 ====================
+async function renderCurrent() {
+    const src = indexData.sources[currentIdx];
+
+    // 更新信息卡片
+    document.getElementById('sourceIcon').textContent = SOURCE_ICONS[src.name] || '📚';
+    document.getElementById('sourceTitle').textContent = src.name;
+    document.getElementById('sourceCount').textContent = `${src.total.toLocaleString()} 个 PDF`;
+    document.getElementById('statCurrent').textContent = src.total.toLocaleString();
+
+    const genreLabels = { normal: '普通', zashu: '杂书名著', zhongwen: '古典中文' };
+    const layoutLabels = { meishi: '美式', yingshi: '英式' };
+    const lengthLabels = { long: '长篇', short: '短篇' };
+    document.getElementById('sourceTags').innerHTML = [
+        `<span class="tag">${genreLabels[src.genre] || src.genre}</span>`,
+        `<span class="tag">${layoutLabels[src.layout] || src.layout}</span>`,
+        `<span class="tag">${lengthLabels[src.length] || src.length}</span>`,
+    ].join('');
+
+    // 显示加载状态
+    const container = document.getElementById('fileContainer');
+    container.innerHTML = '<div class="loading-wrap"><div class="spinner"></div><p>正在加载数据...</p></div>';
+
+    try {
+        const allFiles = await getFullFileList();
+
+        // 搜索过滤
+        const searchTerm = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+        let filteredFiles = searchTerm
+            ? allFiles.filter(f => f[0].toLowerCase().includes(searchTerm))
+            : allFiles;
+
+        // 分页
+        const totalPages = Math.ceil(filteredFiles.length / PAGE_SIZE) || 1;
+        if (currentPage > totalPages) currentPage = totalPages;
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const pageFiles = filteredFiles.slice(start, start + PAGE_SIZE);
+
+        let html = '';
+        if (filteredFiles.length === 0) {
+            html = '<div class="empty-state"><span class="empty-icon">📭</span>没有匹配的文件</div>';
+        } else {
+            html = `<table class="file-table">
+                <thead><tr>
+                    <th class="cb-col"><input type="checkbox" onchange="togglePageSelect(this.checked)" title="全选/取消当前页"></th>
+                    <th class="idx-col">#</th>
+                    <th>文件名</th>
+                </tr></thead><tbody>`;
+
+            for (let i = 0; i < pageFiles.length; i++) {
+                const f = pageFiles[i];
+                const fn = f[0], url = f[1];
+                const globalIdx = start + i + 1;
+                const checked = selectedUrls.has(url) ? ' checked' : '';
+                html += `<tr class="${selectedUrls.has(url) ? 'selected' : ''}">
+                    <td class="cb-col"><input type="checkbox"${checked} onchange="toggleFile('${escAttr(url)}', this)"></td>
+                    <td class="idx-col">${globalIdx}</td>
+                    <td><a class="file-link" href="${escAttr(url)}" target="_blank" rel="noopener" title="${escHtml(fn)}">${escHtml(fn)}</a></td>
+                </tr>`;
+            }
+            html += '</tbody></table>';
+
+            // 分页控件
+            if (totalPages > 1) {
+                html += '<div class="pagination">';
+                html += `<button onclick="goPage(${currentPage - 1})" ${currentPage <= 1 ? 'disabled' : ''}>◀</button>`;
+
+                const maxVisible = 7;
+                let startPg = Math.max(1, currentPage - Math.floor(maxVisible / 2));
+                let endPg = Math.min(totalPages, startPg + maxVisible - 1);
+                if (endPg - startPg < maxVisible - 1) startPg = Math.max(1, endPg - maxVisible + 1);
+
+                if (startPg > 1) {
+                    html += `<button onclick="goPage(1)">1</button>`;
+                    if (startPg > 2) html += '<span class="pg-ellipsis">…</span>';
+                }
+                for (let p = startPg; p <= endPg; p++) {
+                    html += `<button onclick="goPage(${p})" class="${p === currentPage ? 'active' : ''}">${p}</button>`;
+                }
+                if (endPg < totalPages) {
+                    if (endPg < totalPages - 1) html += '<span class="pg-ellipsis">…</span>';
+                    html += `<button onclick="goPage(${totalPages})">${totalPages}</button>`;
+                }
+                html += `<button onclick="goPage(${currentPage + 1})" ${currentPage >= totalPages ? 'disabled' : ''}>▶</button>`;
+                html += `<span class="pg-info">第 ${currentPage}/${totalPages} 页 · ${filteredFiles.length.toLocaleString()} 个文件</span>`;
+                html += '</div>';
+            }
+        }
+
+        container.innerHTML = html;
+        updateInfo(filteredFiles.length);
+    } catch (err) {
+        container.innerHTML = `<div class="empty-state"><span class="empty-icon">⚠️</span>数据加载失败: ${err.message}</div>`;
+    }
+}
+
+function goPage(page) {
+    currentPage = page;
+    renderCurrent();
+    document.getElementById('fileContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ==================== 选择 / 下载 ====================
+function toggleFile(url, cb) {
+    if (cb.checked) { selectedUrls.add(url); cb.closest('tr').classList.add('selected'); }
+    else { selectedUrls.delete(url); cb.closest('tr').classList.remove('selected'); }
+    updateInfo();
+}
+
+function togglePageSelect(checked) {
+    document.querySelectorAll('#fileContainer tbody input[type="checkbox"]').forEach(cb => {
+        cb.checked = checked;
+        const url = cb.getAttribute('onchange')?.match(/'([^']+)'/)?.[1];
+        if (url) { if (checked) selectedUrls.add(url); else selectedUrls.delete(url); }
+        cb.closest('tr').classList.toggle('selected', checked);
+    });
+    updateInfo();
+}
+
+function selectPage() {
+    document.querySelectorAll('#fileContainer tbody input[type="checkbox"]').forEach(cb => {
+        cb.checked = true;
+        const url = cb.getAttribute('onchange')?.match(/'([^']+)'/)?.[1];
+        if (url) selectedUrls.add(url);
+        cb.closest('tr').classList.add('selected');
+    });
+    updateInfo();
+}
+
+function clearAll() {
+    selectedUrls.clear();
+    document.querySelectorAll('#fileContainer tr.selected').forEach(tr => tr.classList.remove('selected'));
+    document.querySelectorAll('#fileContainer tbody input[type="checkbox"]').forEach(cb => cb.checked = false);
+    updateInfo();
+}
+
+function downloadSelected() {
+    if (selectedUrls.size === 0) { alert('请先勾选要下载的文件'); return; }
+    const urls = Array.from(selectedUrls);
+    if (urls.length > 10 && !confirm(`将分批打开 ${urls.length} 个下载链接，是否继续？`)) return;
+    let i = 0;
+    const openBatch = () => {
+        const end = Math.min(i + 10, urls.length);
+        for (; i < end; i++) window.open(urls[i], '_blank');
+        if (i < urls.length) setTimeout(openBatch, 500);
+    };
+    openBatch();
+}
+
+function updateInfo(total) {
+    const t = total !== undefined ? total : 0;
+    document.getElementById('resultInfo').textContent =
+        `已选 ${selectedUrls.size} 个文件 · 共 ${t.toLocaleString()} 个`;
+}
+
+// ==================== 工具 ====================
+function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function escAttr(s) { return s.replace(/&/g, '&amp;').replace(/'/g, "\\'").replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+</script>
+</body>
+</html>
